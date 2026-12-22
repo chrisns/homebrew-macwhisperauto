@@ -12,15 +12,14 @@ cask "macwhisperauto" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
 
   app "MacWhisperAuto.app"
 
-  postflight do
-    system "open", "#{appdir}/MacWhisperAuto.app"
-  end
-
   caveats <<~EOS
+    MacWhisperAuto does not launch automatically after install. To start it:
+      open "#{appdir}/MacWhisperAuto.app"
+
     MacWhisperAuto is ad-hoc signed and not notarized by Apple.
     On first launch, macOS Gatekeeper will block it. To allow it:
 
